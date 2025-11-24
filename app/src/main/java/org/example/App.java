@@ -5,10 +5,32 @@ package org.example;
 
 public class App {
     public String getGreeting() {
-        return "Hello World!";
+        return "Hello to the cuteness program!";
     }
 
     public static void main(String[] args) {
         System.out.println(new App().getGreeting());
+
+        Puppy puppy = new Puppy();
+        Kitty kitty = new Kitty();
+        PygmyMarmoset marmoset = new PygmyMarmoset();
+
+        QueueTees queue = new QueueTees();
+
+        System.out.println("Queue size: " + queue.size());
+
+        queue.enqueue(puppy);
+        queue.enqueue(kitty);
+        queue.enqueue(marmoset);
+
+        System.out.println("Queue size: " + queue.size());
+
+        Cutie first = queue.dequeue();
+        Cutie second = queue.dequeue();
+        Cutie third = queue.dequeue();
+
+        System.out.println("Name: " + first.description() + " | Cuteness: " + first.cutenessRating());
+        System.out.println("Name: " + second.description() + " | Cuteness: " + second.cutenessRating());
+        System.out.println("Name: " + third.description() + " | Cuteness: " + third.cutenessRating());
     }
 }
